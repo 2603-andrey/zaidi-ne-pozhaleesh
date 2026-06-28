@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Насти ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="stars"></div>
+
+<!-- Первый экран -->
+<section id="welcome" class="screen">
+
+    <div class="card">
+
+        <h1>
+            Для одной очень<br>
+            особенной девушки...
+        </h1>
+
+        <h2>Насти 🙈</h2>
+
+        <div id="envelope">
+            💌
+        </div>
+
+        <p>Нажми на конверт ✨</p>
+
+    </div>
+
+</section>
+
+<!-- Второй экран -->
+
+<section id="letterScreen" class="screen hidden">
+
+    <div class="letter">
+
+        <pre id="text"></pre>
+
+        <div id="buttons" class="hidden">
+
+            <button onclick="answer()">
+                ❤️ Да, с удовольствием
+            </button>
+
+            <button onclick="answer()">
+                ✨ Да, конечно
+            </button>
+
+        </div>
+
+        <div id="finish"></div>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

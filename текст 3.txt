@@ -1,0 +1,87 @@
+const message = `Привет, Настя. 👋
+
+Честно говоря, я долго думал, как тебя пригласить.
+
+Обычное сообщение было бы слишком скучным. 😝
+
+Поэтому решил сделать для тебя небольшое письмо. 🤭
+
+Ты мне понравилась как человек, как личность.
+
+И я хотел спросить...
+
+💛 Составишь мне компанию на одном маленьком свидании? 🙈
+
+31 числа выходит один фильм...
+И, кажется, ты знаешь какой. 🤭
+
+🍿 Может, сходим вместе? ✨`;
+
+const welcome = document.getElementById("welcome");
+const letterScreen = document.getElementById("letterScreen");
+const envelope = document.getElementById("envelope");
+const text = document.getElementById("text");
+const buttons = document.getElementById("buttons");
+const finish = document.getElementById("finish");
+
+envelope.addEventListener("click", () => {
+
+    welcome.classList.add("hidden");
+    letterScreen.classList.remove("hidden");
+
+    let i = 0;
+
+    const timer = setInterval(() => {
+
+        text.textContent += message[i];
+
+        i++;
+
+        if (i >= message.length) {
+
+            clearInterval(timer);
+
+            buttons.classList.remove("hidden");
+
+        }
+
+    }, 35);
+
+});
+
+function answer(){
+
+    buttons.classList.add("hidden");
+
+    finish.innerHTML = `
+        <h2>⭐ Ты только что сделала меня очень счастливым. 🙈</h2>
+        <br>
+        <p>Спасибо ❤️</p>
+        <br>
+        <p>Теперь осталось только выбрать день и время. 🍿</p>
+    `;
+
+    for(let i = 0; i < 80; i++){
+
+        const star = document.createElement("div");
+
+        star.className = "star";
+
+        star.innerHTML = "⭐";
+
+        star.style.left = Math.random() * window.innerWidth + "px";
+        star.style.top = window.innerHeight + "px";
+
+        star.style.animationDelay = (Math.random() * 2) + "s";
+
+        document.body.appendChild(star);
+
+        setTimeout(() => {
+
+            star.remove();
+
+        }, 4500);
+
+    }
+
+}
